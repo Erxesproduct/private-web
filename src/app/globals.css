@@ -1,37 +1,47 @@
 @import "tailwindcss";
 
 :root {
-  --bg-obsidian: #0c0b0a;
-  --bg-espresso: #151311;
-  --bg-surface: #1c1916;
-  --text-ivory: #f6f1ea;
-  --text-stone: #a3998d;
-  --accent-gold: #c8a97e;
-  --accent-gold-light: #e2c8a0;
-  --border-hairline: rgba(200, 169, 126, 0.18);
+  --bg-canvas: #edf0f5;
+  --bg-surface: #ffffff;
+  --text-ink: #14161a;
+  --text-muted: #5a606c;
+  --accent-bronze: #9c7442;
+  --accent-bronze-dark: #7d5b31;
+  --border-hairline: rgba(20, 22, 26, 0.1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--bg-obsidian);
-    color: var(--text-ivory);
+    color: var(--text-ink);
   }
 
   body {
-    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-    background-color: var(--bg-obsidian);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #e9edf4;
     background-image:
-      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(200, 169, 126, 0.13), transparent 70%),
-      radial-gradient(circle at 85% 30%, rgba(200, 169, 126, 0.05), transparent 45%);
-    color: var(--text-ivory);
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='32' viewBox='0 0 36 32'%3E%3Cpath d='M18 0 L36 32 L0 32 Z' fill='none' stroke='rgba(30,41,59,0.06)' stroke-width='0.75'/%3E%3C/svg%3E"),
+      radial-gradient(at 0% 0%, rgba(180, 134, 75, 0.22) 0px, transparent 48%),
+      radial-gradient(at 100% 8%, rgba(56, 128, 172, 0.2) 0px, transparent 46%),
+      radial-gradient(at 88% 72%, rgba(156, 116, 66, 0.18) 0px, transparent 46%),
+      radial-gradient(at 12% 88%, rgba(99, 102, 241, 0.14) 0px, transparent 48%),
+      linear-gradient(180deg, #eef1f7 0%, #f3efe8 50%, #e7edf4 100%);
+    background-size:
+      36px 32px,
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      100% 100%;
+    background-attachment: fixed;
+    color: var(--text-ink);
     min-height: 100vh;
     overflow-x: hidden;
   }
 }
 
 .font-display {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: 'Cormorant Garamond', Georgia, serif;
 }
 
 .gold-hairline {
@@ -39,7 +49,7 @@
 }
 
 .glass-panel {
-  background: rgba(21, 19, 17, 0.78);
+  background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
