@@ -19,7 +19,7 @@
   }
 
   body {
-    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     background-color: var(--bg-obsidian);
     background-image:
       radial-gradient(ellipse 80% 50% at 50% -10%, rgba(200, 169, 126, 0.13), transparent 70%),
@@ -31,7 +31,7 @@
 }
 
 .font-display {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: 'Cormorant Garamond', Georgia, serif;
 }
 
 .gold-hairline {
