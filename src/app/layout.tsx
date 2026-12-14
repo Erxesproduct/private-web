@@ -5,6 +5,7 @@ import { StoreProvider } from '@/context/StoreContext';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { ProductModal } from '@/components/ProductModal';
+import { CartCheckoutDrawer } from '@/components/CartCheckoutDrawer';
 
 const displayFont = Cormorant_Garamond({
   subsets: ['latin', 'cyrillic'],
@@ -37,6 +38,7 @@ export default function RootLayout({
           <main>{children}</main>
           <SiteFooter />
           <ProductModal />
+          <CartCheckoutDrawer />
         </StoreProvider>
       </body>
     </html>
