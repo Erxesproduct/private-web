@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
+import { StoreProvider } from '@/context/StoreContext';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
+import { ProductModal } from '@/components/ProductModal';
 
 const displayFont = Cormorant_Garamond({
   subsets: ['latin', 'cyrillic'],
@@ -30,9 +32,12 @@ export default function RootLayout({
   return (
     <html lang="mn" className={`${displayFont.variable} ${sansFont.variable}`}>
       <body className="antialiased">
-        <SiteHeader />
-        <main>{children}</main>
-        <SiteFooter />
+        <StoreProvider>
+          <SiteHeader />
+          <main>{children}</main>
+          <SiteFooter />
+          <ProductModal />
+        </StoreProvider>
       </body>
     </html>
   );

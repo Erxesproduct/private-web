@@ -1,8 +1,13 @@
+'use client';
+
 import Link from 'next/link';
-import { Phone, Sparkles } from 'lucide-react';
+import { Phone, ShoppingBag } from 'lucide-react';
 import { BRAND } from '@/data/brand';
+import { useStore } from '@/context/StoreContext';
 
 export function SiteHeader() {
+  const { totalItems, setCartOpen } = useStore();
+
   return (
     <header className="sticky top-0 z-40 border-b gold-hairline glass-panel">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
@@ -29,8 +34,11 @@ export function SiteHeader() {
           <Link href="/" className="transition-colors hover:text-[#f6f1ea]">
             Нүүр
           </Link>
+          <Link href="/products" className="transition-colors hover:text-[#f6f1ea]">
+            Бүтээгдэхүүн
+          </Link>
           <Link href="/about" className="transition-colors hover:text-[#f6f1ea]">
-            Бидний тухай
+            Салбар &amp; Холбоо
           </Link>
         </nav>
 
@@ -42,10 +50,20 @@ export function SiteHeader() {
             <Phone className="h-3.5 w-3.5" />
             <span>{BRAND.phone}</span>
           </a>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#c8a97e]/15 px-3 py-1.5 text-xs text-[#e2c8a0]">
-            <Sparkles className="h-3.5 w-3.5" />
-            erxes 3.0
-          </span>
+
+          <button
+            type="button"
+            onClick={() => setCartOpen(true)}
+            className="relative inline-flex items-center gap-2 rounded-full bg-[#c8a97e] px-4 py-2 text-xs font-semibold text-[#0c0b0a] transition-colors hover:bg-[#e2c8a0]"
+          >
+            <ShoppingBag className="h-3.5 w-3.5" />
+            <span>Сагс</span>
+            {totalItems > 0 && (
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#0c0b0a] px-1.5 text-[10px] font-bold text-[#e2c8a0]">
+                {totalItems}
+              </span>
+            )}
+          </button>
         </div>
       </div>
     </header>
