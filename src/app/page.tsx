@@ -19,38 +19,46 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* Hero with compact featured card */}
-      <section className="border-b gold-hairline">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-14">
+      {/* Hero with distinct deep midnight-slate & warm bronze background */}
+      <section className="relative overflow-hidden border-b border-[#c8a97e]/25 bg-gradient-to-br from-[#141720] via-[#1b202d] to-[#272019] text-[#f6f1ea]">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-70"
+          aria-hidden="true"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 18% 22%, rgba(200, 169, 126, 0.22), transparent 46%), radial-gradient(circle at 86% 78%, rgba(99, 132, 185, 0.18), transparent 48%)',
+          }}
+        />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-14">
           <div className="lg:col-span-8">
-            <h1 className="font-display text-4xl font-semibold leading-[1.08] text-[#14161a] sm:text-5xl lg:text-6xl">
+            <h1 className="font-display text-4xl font-semibold leading-[1.08] text-[#f8f5ef] sm:text-5xl lg:text-6xl">
               Стилистүүдийн сонголт — өдөр тутмын төгс хэв маяг.
             </h1>
 
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#4b5260] sm:text-base">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#c6cbd6] sm:text-base">
               Улаанбаатар хотын Private салоны мэргэжлийн үс хэлбэржүүлэлт, арчилгааны албан ёсны онлайн дэлгүүр.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 rounded-full bg-[#14161a] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#9c7442]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#c8a97e] px-6 py-3 text-sm font-semibold text-[#14161a] shadow-sm transition-colors hover:bg-[#e2c8a0]"
               >
                 <span>Бүх бүтээгдэхүүн</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/products?discount=true"
-                className="inline-flex items-center gap-2 rounded-full border gold-hairline bg-white/90 px-5 py-3 text-sm font-medium text-[#7d5b31] shadow-sm backdrop-blur-sm transition-colors hover:border-[#9c7442] hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-full border border-[#c8a97e]/35 bg-white/10 px-5 py-3 text-sm font-medium text-[#f6f1ea] backdrop-blur-sm transition-colors hover:border-[#c8a97e] hover:bg-white/15"
               >
-                <Tag className="h-4 w-4" />
+                <Tag className="h-4 w-4 text-[#e2c8a0]" />
                 <span>Хямдралтай бараа</span>
               </Link>
             </div>
           </div>
 
           <div className="flex justify-center lg:col-span-4 lg:justify-end">
-            <div className="w-full max-w-[235px] overflow-hidden rounded-2xl border gold-hairline bg-white/90 p-2.5 shadow-lg shadow-slate-900/10 backdrop-blur-sm">
+            <div className="w-full max-w-[235px] overflow-hidden rounded-2xl border border-white/15 bg-white/95 p-2.5 text-[#14161a] shadow-2xl shadow-black/35">
               <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-b from-[#f8f9fc] to-[#eef0f5] p-2.5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
