@@ -7,21 +7,33 @@ import { useStore } from '@/context/StoreContext';
 
 export function ProductCard({ product }: { product: Product }) {
   const { addToCart, setSelectedProduct } = useStore();
+  const hasDiscount =
+    typeof product.originalPriceMnt === 'number' &&
+    product.originalPriceMnt > product.priceMnt;
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border gold-hairline bg-[#151311] transition-all duration-300 hover:border-[#c8a97e]/45 hover:bg-[#191613]">
-      <div className="relative aspect-[4/4] overflow-hidden bg-[#1e1a17]">
+      <div className="relative aspect-square overflow-hidden bg-[#1e1a17]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={product.images[0]}
           alt={product.name}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        {product.badge && (
-          <span className="absolute left-3 top-3 rounded-full border border-[#c8a97e]/40 bg-[#0c0b0a]/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#e2c8a0] backdrop-blur-sm">
-            {product.badge}
-          </span>
-        )}
+
+        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+          {hasDiscount && product.discountPercent && (
+            <span className="rounded-full bg-[#c8a97e] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0c0b0a]">
+              -{product.discountPercent}%
+            </span>
+          )}
+          {product.badge && (
+            <span className="rounded-full border border-[#c8a97e]/40 bg-[#0c0b0a]/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#e2c8a0] backdrop-blur-sm">
+              {product.badge}
+            </span>
+          )}
+        </div>
+
         <button
           type="button"
           onClick={() => setSelectedProduct(product)}
@@ -34,17 +46,10 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-[11px] uppercase tracking-[0.18em] text-[#c8a97e]">
-          {product.category === 'styling'
-            ? 'Хэлбэржүүлэлт'
-            : product.category === 'hair-care'
-              ? 'Үс арчилгаа'
-              : 'Хэрэгсэл'}
-        </p>
         <button
           type="button"
           onClick={() => setSelectedProduct(product)}
-          className="mt-1.5 text-left"
+          className="text-left"
         >
           <h3 className="font-display text-2xl font-semibold text-[#f6f1ea] transition-colors group-hover:text-[#e2c8a0]">
             {product.name}
@@ -54,10 +59,17 @@ export function ProductCard({ product }: { product: Product }) {
           {product.subtitle}
         </p>
 
-        <div className="mt-auto flex items-center justify-between pt-5">
-          <span className="text-lg font-semibold text-[#f6f1ea]">
-            {formatMNT(product.priceMnt)}
-          </span>
+        <div className="mt-auto flex items-end justify-between gap-2 pt-5">
+          <div>
+            {hasDiscount && product.originalPriceMnt && (
+              <span className="block text-xs text-[#7d746a] line-through">
+                {formatMNT(product.originalPriceMnt)}
+              </span>
+            )}
+            <span className="text-lg font-semibold text-[#f6f1ea]">
+              {formatMNT(product.priceMnt)}
+            </span>
+          </div>
           <button
             type="button"
             onClick={() => addToCart(product)}
