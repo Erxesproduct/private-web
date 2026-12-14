@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #0c0b0a;
+  --bg-espresso: #151311;
+  --bg-surface: #1c1916;
+  --text-ivory: #f6f1ea;
+  --text-stone: #a3998d;
+  --accent-gold: #c8a97e;
+  --accent-gold-light: #e2c8a0;
+  --border-hairline: rgba(200, 169, 126, 0.18);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-obsidian);
+    color: var(--text-ivory);
+  }
+
+  body {
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-obsidian);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(200, 169, 126, 0.13), transparent 70%),
+      radial-gradient(circle at 85% 30%, rgba(200, 169, 126, 0.05), transparent 45%);
+    color: var(--text-ivory);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.gold-hairline {
+  border-color: var(--border-hairline);
+}
+
+.glass-panel {
+  background: rgba(21, 19, 17, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
