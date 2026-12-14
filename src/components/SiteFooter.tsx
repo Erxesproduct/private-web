@@ -27,9 +27,9 @@ export function SiteFooter() {
   };
 
   return (
-    <footer className="mt-16 border-t gold-hairline bg-[#ebe4d8]">
+    <footer className="mt-16 border-t gold-hairline bg-white/80 backdrop-blur-md">
       {/* Top Broadcast / Newsletter Strip */}
-      <div className="border-b gold-hairline bg-[#e4dccd]">
+      <div className="border-b gold-hairline bg-slate-900/[0.03]">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-8 sm:px-6 md:flex-row md:items-center lg:px-8">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7d5b31]">

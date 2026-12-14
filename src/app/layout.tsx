@@ -32,7 +32,15 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         />
       </head>
-      <body className="antialiased">
+      <body className="relative min-h-screen overflow-x-hidden antialiased">
+        <div
+          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+          aria-hidden="true"
+        >
+          <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#c89d66]/20 blur-3xl" />
+          <div className="absolute -right-24 top-1/4 h-96 w-96 rounded-full bg-[#3b82f6]/12 blur-3xl" />
+          <div className="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-[#9c7442]/15 blur-3xl" />
+        </div>
         <StoreProvider>
           <SiteHeader />
           <main>{children}</main>

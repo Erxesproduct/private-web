@@ -1,29 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #f5f1ea;
+  --bg-canvas: #edf0f5;
   --bg-surface: #ffffff;
-  --bg-subtle: #ebe4d8;
-  --text-ink: #1a1715;
-  --text-muted: #6b635a;
+  --text-ink: #14161a;
+  --text-muted: #5a606c;
   --accent-bronze: #9c7442;
   --accent-bronze-dark: #7d5b31;
-  --border-hairline: rgba(125, 91, 49, 0.18);
+  --border-hairline: rgba(20, 22, 26, 0.1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--bg-canvas);
     color: var(--text-ink);
   }
 
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: var(--bg-canvas);
+    background-color: #e9edf4;
     background-image:
-      radial-gradient(ellipse 80% 45% at 50% -5%, rgba(156, 116, 66, 0.11), transparent 65%),
-      radial-gradient(circle at 90% 25%, rgba(212, 184, 145, 0.14), transparent 40%);
+      radial-gradient(circle at 1px 1px, rgba(30, 41, 59, 0.12) 1px, transparent 0),
+      linear-gradient(to right, rgba(30, 41, 59, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(30, 41, 59, 0.045) 1px, transparent 1px),
+      radial-gradient(at 0% 0%, rgba(180, 134, 75, 0.24) 0px, transparent 48%),
+      radial-gradient(at 100% 8%, rgba(56, 128, 172, 0.22) 0px, transparent 46%),
+      radial-gradient(at 88% 72%, rgba(156, 116, 66, 0.2) 0px, transparent 46%),
+      radial-gradient(at 12% 88%, rgba(99, 102, 241, 0.16) 0px, transparent 48%),
+      linear-gradient(180deg, #eef1f7 0%, #f3efe8 50%, #e7edf4 100%);
+    background-size:
+      24px 24px,
+      96px 96px,
+      96px 96px,
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      100% 100%;
+    background-attachment: fixed;
     color: var(--text-ink);
     min-height: 100vh;
     overflow-x: hidden;
@@ -39,7 +53,7 @@
 }
 
 .glass-panel {
-  background: rgba(245, 241, 234, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
