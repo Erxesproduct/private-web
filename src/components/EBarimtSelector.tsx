@@ -18,10 +18,10 @@ export function EBarimtSelector({ value, onChange }: EBarimtSelectorProps) {
     isValidMongolianTin(value.orgTin);
 
   return (
-    <div className="space-y-3 rounded-2xl border gold-hairline bg-[#1c1916] p-4">
+    <div className="space-y-3 rounded-2xl border gold-hairline bg-white p-4">
       <div className="flex items-center gap-2">
-        <Receipt className="h-4 w-4 text-[#c8a97e]" />
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#e2c8a0]">
+        <Receipt className="h-4 w-4 text-[#9c7442]" />
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7d5b31]">
           eBarimt (НӨАТ-ын баримт)
         </p>
       </div>
@@ -32,8 +32,8 @@ export function EBarimtSelector({ value, onChange }: EBarimtSelectorProps) {
           onClick={() => onChange({ ...value, type: 'individual' })}
           className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-medium transition-colors ${
             value.type === 'individual'
-              ? 'border-[#c8a97e] bg-[#c8a97e]/15 text-[#f6f1ea]'
-              : 'gold-hairline bg-[#151311] text-[#a3998d] hover:text-[#f6f1ea]'
+              ? 'border-[#9c7442] bg-[#f3eadc] text-[#1a1715]'
+              : 'gold-hairline bg-[#f5f1ea] text-[#5c544b] hover:text-[#1a1715]'
           }`}
         >
           <User className="h-3.5 w-3.5" />
@@ -45,8 +45,8 @@ export function EBarimtSelector({ value, onChange }: EBarimtSelectorProps) {
           onClick={() => onChange({ ...value, type: 'organization' })}
           className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-medium transition-colors ${
             value.type === 'organization'
-              ? 'border-[#c8a97e] bg-[#c8a97e]/15 text-[#f6f1ea]'
-              : 'gold-hairline bg-[#151311] text-[#a3998d] hover:text-[#f6f1ea]'
+              ? 'border-[#9c7442] bg-[#f3eadc] text-[#1a1715]'
+              : 'gold-hairline bg-[#f5f1ea] text-[#5c544b] hover:text-[#1a1715]'
           }`}
         >
           <Building2 className="h-3.5 w-3.5" />
@@ -57,7 +57,7 @@ export function EBarimtSelector({ value, onChange }: EBarimtSelectorProps) {
       {value.type === 'organization' && (
         <div className="space-y-2.5 pt-1">
           <div>
-            <label className="mb-1 block text-[11px] text-[#a3998d]">
+            <label className="mb-1 block text-[11px] text-[#6b635a]">
               Байгууллагын регистр (7 оронтой тоо)
             </label>
             <input
@@ -72,17 +72,17 @@ export function EBarimtSelector({ value, onChange }: EBarimtSelectorProps) {
                 })
               }
               placeholder="Жишээ: 5421890"
-              className="w-full rounded-xl border gold-hairline bg-[#151311] px-3 py-2 text-xs text-[#f6f1ea] placeholder:text-[#7d746a] focus:border-[#c8a97e] focus:outline-none"
+              className="w-full rounded-xl border gold-hairline bg-[#f5f1ea] px-3 py-2 text-xs text-[#1a1715] placeholder:text-[#8d8479] focus:border-[#9c7442] focus:bg-white focus:outline-none"
             />
             {!tinValid && (
-              <p className="mt-1 text-[11px] text-rose-400">
+              <p className="mt-1 text-[11px] text-rose-600">
                 7 оронтой регистрийн дугаар оруулна уу.
               </p>
             )}
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] text-[#a3998d]">
+            <label className="mb-1 block text-[11px] text-[#6b635a]">
               Байгууллагын нэр
             </label>
             <input
@@ -90,7 +90,7 @@ export function EBarimtSelector({ value, onChange }: EBarimtSelectorProps) {
               value={value.orgName}
               onChange={(e) => onChange({ ...value, orgName: e.target.value })}
               placeholder="Жишээ: Прайвет Салон ХХК"
-              className="w-full rounded-xl border gold-hairline bg-[#151311] px-3 py-2 text-xs text-[#f6f1ea] placeholder:text-[#7d746a] focus:border-[#c8a97e] focus:outline-none"
+              className="w-full rounded-xl border gold-hairline bg-[#f5f1ea] px-3 py-2 text-xs text-[#1a1715] placeholder:text-[#8d8479] focus:border-[#9c7442] focus:bg-white focus:outline-none"
             />
           </div>
         </div>

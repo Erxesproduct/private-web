@@ -16,16 +16,16 @@ export function OrderStatusTracker({
   const nextStep = ORDER_STATUS_STEPS[currentIndex + 1];
 
   return (
-    <div className="rounded-2xl border gold-hairline bg-[#1c1916] p-5">
+    <div className="rounded-2xl border gold-hairline bg-white p-5 shadow-sm">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#e2c8a0]">
+        <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7d5b31]">
           Захиалгын төлөв
         </h3>
         {nextStep && onAdvanceStatus && (
           <button
             type="button"
             onClick={() => onAdvanceStatus(nextStep.id)}
-            className="rounded-full border border-[#c8a97e]/40 px-3 py-1 text-[11px] font-medium text-[#e2c8a0] transition-colors hover:bg-[#c8a97e] hover:text-[#0c0b0a]"
+            className="rounded-full border border-[#9c7442]/40 px-3 py-1 text-[11px] font-medium text-[#7d5b31] transition-colors hover:bg-[#1a1715] hover:text-white"
           >
             Дараагийн шат →
           </button>
@@ -41,8 +41,8 @@ export function OrderStatusTracker({
               <span
                 className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] ${
                   completed
-                    ? 'border-[#c8a97e] bg-[#c8a97e] text-[#0c0b0a]'
-                    : 'gold-hairline bg-[#151311] text-[#7d746a]'
+                    ? 'border-[#9c7442] bg-[#9c7442] text-white'
+                    : 'gold-hairline bg-[#f5f1ea] text-[#8d8479]'
                 }`}
               >
                 {completed ? <Check className="h-3 w-3" /> : idx + 1}
@@ -51,15 +51,15 @@ export function OrderStatusTracker({
                 <p
                   className={`text-xs font-semibold ${
                     active
-                      ? 'text-[#e2c8a0]'
+                      ? 'text-[#7d5b31]'
                       : completed
-                        ? 'text-[#f6f1ea]'
-                        : 'text-[#7d746a]'
+                        ? 'text-[#1a1715]'
+                        : 'text-[#8d8479]'
                   }`}
                 >
                   {step.label}
                 </p>
-                <p className="text-[11px] text-[#a3998d]">{step.description}</p>
+                <p className="text-[11px] text-[#6b635a]">{step.description}</p>
               </div>
             </li>
           );

@@ -257,6 +257,12 @@ export const DISCOUNTED_PRODUCTS = PRODUCTS.filter(
   (p) => typeof p.originalPriceMnt === 'number' && p.originalPriceMnt > p.priceMnt,
 );
 
+export const SUGGESTED_PRODUCTS = PRODUCTS.filter((p) =>
+  ['texture-powder', 'pomade', 'leave-in-conditioner', 'spray-conditioner'].includes(
+    p.id,
+  ),
+);
+
 export function getProductById(id: string): Product | undefined {
   return PRODUCTS.find((p) => p.id === id);
 }

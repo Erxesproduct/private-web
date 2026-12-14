@@ -116,26 +116,26 @@ export function CartCheckoutDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-sm"
       onClick={handleClose}
     >
       <aside
-        className="flex h-full w-full max-w-md flex-col border-l gold-hairline bg-[#151311] text-[#f6f1ea]"
+        className="flex h-full w-full max-w-md flex-col border-l gold-hairline bg-[#f5f1ea] text-[#1a1715] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b gold-hairline px-5 py-4">
+        <div className="flex items-center justify-between border-b gold-hairline bg-white px-5 py-4">
           <div className="flex items-center gap-2.5">
             {step !== 'cart' && step !== 'receipt' && (
               <button
                 type="button"
                 onClick={() => setStep(step === 'qpay' ? 'checkout' : 'cart')}
-                className="rounded-full p-1 text-[#a3998d] hover:bg-[#1c1916] hover:text-[#f6f1ea]"
+                className="rounded-full p-1 text-[#6b635a] hover:bg-[#f5f1ea] hover:text-[#1a1715]"
                 aria-label="Буцах"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
             )}
-            <ShoppingBag className="h-4 w-4 text-[#c8a97e]" />
+            <ShoppingBag className="h-4 w-4 text-[#9c7442]" />
             <h2 className="text-sm font-semibold">
               {step === 'cart' && 'Таны сагс'}
               {step === 'checkout' && 'Хүргэлт & eBarimt'}
@@ -146,7 +146,7 @@ export function CartCheckoutDrawer() {
           <button
             type="button"
             onClick={handleClose}
-            className="rounded-full p-1.5 text-[#a3998d] hover:bg-[#1c1916] hover:text-[#f6f1ea]"
+            className="rounded-full p-1.5 text-[#6b635a] hover:bg-[#f5f1ea] hover:text-[#1a1715]"
             aria-label="Хаах"
           >
             <X className="h-4 w-4" />
@@ -158,19 +158,19 @@ export function CartCheckoutDrawer() {
             <>
               {items.length === 0 ? (
                 <div className="flex h-64 flex-col items-center justify-center text-center">
-                  <ShoppingBag className="h-10 w-10 text-[#c8a97e]/40" />
-                  <p className="mt-3 text-sm text-[#a3998d]">
+                  <ShoppingBag className="h-10 w-10 text-[#9c7442]/40" />
+                  <p className="mt-3 text-sm text-[#6b635a]">
                     Таны сагс хоосон байна.
                   </p>
                 </div>
               ) : (
-                <ul className="space-y-4">
+                <ul className="space-y-3.5">
                   {items.map(({ product, quantity }) => (
                     <li
                       key={product.id}
-                      className="flex gap-3.5 rounded-2xl border gold-hairline bg-[#1c1916] p-3"
+                      className="flex gap-3.5 rounded-2xl border gold-hairline bg-white p-3 shadow-sm"
                     >
-                      <div className="h-18 w-18 shrink-0 overflow-hidden rounded-xl bg-[#0c0b0a]">
+                      <div className="h-18 w-18 shrink-0 overflow-hidden rounded-xl bg-[#f2ede4]">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={product.images[0]}
@@ -180,26 +180,26 @@ export function CartCheckoutDrawer() {
                       </div>
                       <div className="flex flex-1 flex-col">
                         <div className="flex items-start justify-between gap-2">
-                          <p className="text-sm font-semibold text-[#f6f1ea]">
+                          <p className="text-sm font-semibold text-[#1a1715]">
                             {product.name}
                           </p>
                           <button
                             type="button"
                             onClick={() => removeFromCart(product.id)}
-                            className="text-[#7d746a] hover:text-rose-400"
+                            className="text-[#8d8479] hover:text-rose-600"
                             aria-label="Устгах"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
                         </div>
-                        <p className="text-xs text-[#e2c8a0]">
+                        <p className="text-xs font-semibold text-[#9c7442]">
                           {formatMNT(product.priceMnt)}
                         </p>
                         <div className="mt-auto flex items-center gap-2 pt-2">
                           <button
                             type="button"
                             onClick={() => updateQuantity(product.id, quantity - 1)}
-                            className="rounded-lg border gold-hairline p-1 hover:border-[#c8a97e]"
+                            className="rounded-lg border gold-hairline bg-[#f5f1ea] p-1 hover:border-[#9c7442]"
                           >
                             <Minus className="h-3 w-3" />
                           </button>
@@ -209,7 +209,7 @@ export function CartCheckoutDrawer() {
                           <button
                             type="button"
                             onClick={() => updateQuantity(product.id, quantity + 1)}
-                            className="rounded-lg border gold-hairline p-1 hover:border-[#c8a97e]"
+                            className="rounded-lg border gold-hairline bg-[#f5f1ea] p-1 hover:border-[#9c7442]"
                           >
                             <Plus className="h-3 w-3" />
                           </button>
@@ -226,8 +226,8 @@ export function CartCheckoutDrawer() {
             <div className="space-y-5">
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2">
-                  <Truck className="h-4 w-4 text-[#c8a97e]" />
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#e2c8a0]">
+                  <Truck className="h-4 w-4 text-[#9c7442]" />
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7d5b31]">
                     Хүргэлтийн бүс
                   </p>
                 </div>
@@ -238,27 +238,27 @@ export function CartCheckoutDrawer() {
                     onClick={() => setZoneId(z.id)}
                     className={`w-full rounded-2xl border p-3.5 text-left transition-colors ${
                       zoneId === z.id
-                        ? 'border-[#c8a97e] bg-[#c8a97e]/10'
-                        : 'gold-hairline bg-[#1c1916] hover:border-[#c8a97e]/40'
+                        ? 'border-[#9c7442] bg-[#f3eadc]'
+                        : 'gold-hairline bg-white hover:border-[#9c7442]/50'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-[#f6f1ea]">
+                      <span className="text-xs font-semibold text-[#1a1715]">
                         {z.label}
                       </span>
-                      <span className="text-xs font-semibold text-[#e2c8a0]">
+                      <span className="text-xs font-semibold text-[#7d5b31]">
                         {z.feeMnt === 0 ? 'Үнэгүй' : formatMNT(z.feeMnt)}
                       </span>
                     </div>
-                    <p className="mt-1 text-[11px] text-[#a3998d]">
+                    <p className="mt-1 text-[11px] text-[#6b635a]">
                       {z.description} · {z.eta}
                     </p>
                   </button>
                 ))}
               </div>
 
-              <div className="space-y-3 rounded-2xl border gold-hairline bg-[#1c1916] p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#e2c8a0]">
+              <div className="space-y-3 rounded-2xl border gold-hairline bg-white p-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7d5b31]">
                   Хүлээн авагчийн мэдээлэл
                 </p>
                 <input
@@ -266,14 +266,14 @@ export function CartCheckoutDrawer() {
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="Таны нэр *"
-                  className="w-full rounded-xl border gold-hairline bg-[#151311] px-3 py-2.5 text-xs text-[#f6f1ea] placeholder:text-[#7d746a] focus:border-[#c8a97e] focus:outline-none"
+                  className="w-full rounded-xl border gold-hairline bg-[#f5f1ea] px-3 py-2.5 text-xs text-[#1a1715] placeholder:text-[#8d8479] focus:border-[#9c7442] focus:bg-white focus:outline-none"
                 />
                 <input
                   type="tel"
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   placeholder="Утасны дугаар (8 орон) *"
-                  className="w-full rounded-xl border gold-hairline bg-[#151311] px-3 py-2.5 text-xs text-[#f6f1ea] placeholder:text-[#7d746a] focus:border-[#c8a97e] focus:outline-none"
+                  className="w-full rounded-xl border gold-hairline bg-[#f5f1ea] px-3 py-2.5 text-xs text-[#1a1715] placeholder:text-[#8d8479] focus:border-[#9c7442] focus:bg-white focus:outline-none"
                 />
                 {zone.requiresAddress && (
                   <textarea
@@ -281,7 +281,7 @@ export function CartCheckoutDrawer() {
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder="Дүүрэг, хороо, байр, орц, давхар, тоот *"
-                    className="w-full rounded-xl border gold-hairline bg-[#151311] px-3 py-2.5 text-xs text-[#f6f1ea] placeholder:text-[#7d746a] focus:border-[#c8a97e] focus:outline-none"
+                    className="w-full rounded-xl border gold-hairline bg-[#f5f1ea] px-3 py-2.5 text-xs text-[#1a1715] placeholder:text-[#8d8479] focus:border-[#9c7442] focus:bg-white focus:outline-none"
                   />
                 )}
               </div>
@@ -289,7 +289,7 @@ export function CartCheckoutDrawer() {
               <EBarimtSelector value={ebarimt} onChange={setEbarimt} />
 
               {error && (
-                <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300">
+                <p className="rounded-xl border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
                   {error}
                 </p>
               )}
@@ -315,21 +315,21 @@ export function CartCheckoutDrawer() {
         </div>
 
         {(step === 'cart' || step === 'checkout') && items.length > 0 && (
-          <div className="border-t gold-hairline bg-[#110f0d] px-5 py-4">
-            <div className="space-y-1.5 text-xs text-[#a3998d]">
+          <div className="border-t gold-hairline bg-white px-5 py-4">
+            <div className="space-y-1.5 text-xs text-[#6b635a]">
               <div className="flex justify-between">
                 <span>Барааны дүн</span>
-                <span className="text-[#f6f1ea]">{formatMNT(subtotalMnt)}</span>
+                <span className="font-medium text-[#1a1715]">{formatMNT(subtotalMnt)}</span>
               </div>
               {step === 'checkout' && (
                 <div className="flex justify-between">
                   <span>Хүргэлт ({zone.label})</span>
-                  <span className="text-[#f6f1ea]">
+                  <span className="font-medium text-[#1a1715]">
                     {zone.feeMnt === 0 ? '0₮' : formatMNT(zone.feeMnt)}
                   </span>
                 </div>
               )}
-              <div className="flex justify-between border-t gold-hairline pt-2 text-sm font-semibold text-[#e2c8a0]">
+              <div className="flex justify-between border-t gold-hairline pt-2 text-sm font-bold text-[#1a1715]">
                 <span>Нийт дүн</span>
                 <span>
                   {formatMNT(step === 'checkout' ? grandTotalMnt : subtotalMnt)}
@@ -344,7 +344,7 @@ export function CartCheckoutDrawer() {
                   ? () => setStep('checkout')
                   : handleProceedToQPay
               }
-              className="mt-4 w-full rounded-full bg-[#c8a97e] py-3 text-xs font-semibold text-[#0c0b0a] transition-colors hover:bg-[#e2c8a0]"
+              className="mt-4 w-full rounded-full bg-[#1a1715] py-3 text-xs font-semibold text-white transition-colors hover:bg-[#9c7442]"
             >
               {step === 'cart'
                 ? 'Захиалга үргэлжлүүлэх'

@@ -16,27 +16,30 @@ export function ProductModal() {
   if (!selectedProduct) return null;
 
   const images = selectedProduct.images;
+  const hasDiscount =
+    typeof selectedProduct.originalPriceMnt === 'number' &&
+    selectedProduct.originalPriceMnt > selectedProduct.priceMnt;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
       onClick={() => setSelectedProduct(null)}
     >
       <div
-        className="relative grid max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border gold-hairline bg-[#151311] md:grid-cols-2"
+        className="relative grid max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border gold-hairline bg-white shadow-2xl md:grid-cols-2"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={() => setSelectedProduct(null)}
-          className="absolute right-4 top-4 z-10 rounded-full border gold-hairline bg-[#0c0b0a]/80 p-2 text-[#f6f1ea] hover:bg-[#c8a97e] hover:text-[#0c0b0a]"
+          className="absolute right-4 top-4 z-10 rounded-full border gold-hairline bg-white/90 p-2 text-[#1a1715] hover:bg-[#1a1715] hover:text-white"
           aria-label="Хаах"
         >
           <X className="h-4 w-4" />
         </button>
 
-        <div className="bg-[#1c1916] p-4">
-          <div className="aspect-square overflow-hidden rounded-2xl bg-[#0c0b0a]">
+        <div className="bg-[#f2ede4] p-4">
+          <div className="aspect-square overflow-hidden rounded-2xl bg-white">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={images[activeImage] ?? images[0]}
@@ -53,7 +56,7 @@ export function ProductModal() {
                   onClick={() => setActiveImage(idx)}
                   className={`h-16 w-16 overflow-hidden rounded-xl border-2 transition-colors ${
                     activeImage === idx
-                      ? 'border-[#c8a97e]'
+                      ? 'border-[#9c7442]'
                       : 'border-transparent opacity-60 hover:opacity-100'
                   }`}
                 >
@@ -70,18 +73,25 @@ export function ProductModal() {
         </div>
 
         <div className="flex flex-col p-6 sm:p-8">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-[#c8a97e]">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-[#9c7442]">
             SKU: {selectedProduct.sku}
           </p>
-          <h2 className="font-display mt-2 text-3xl font-semibold text-[#f6f1ea]">
+          <h2 className="font-display mt-1.5 text-3xl font-semibold text-[#1a1715]">
             {selectedProduct.name}
           </h2>
-          <p className="mt-1 text-sm text-[#a3998d]">{selectedProduct.subtitle}</p>
-          <p className="mt-4 text-2xl font-semibold text-[#e2c8a0]">
-            {formatMNT(selectedProduct.priceMnt)}
-          </p>
+          <p className="mt-1 text-sm text-[#6b635a]">{selectedProduct.subtitle}</p>
+          <div className="mt-4 flex items-baseline gap-2.5">
+            <p className="text-2xl font-bold text-[#1a1715]">
+              {formatMNT(selectedProduct.priceMnt)}
+            </p>
+            {hasDiscount && selectedProduct.originalPriceMnt && (
+              <p className="text-sm text-[#9b9186] line-through">
+                {formatMNT(selectedProduct.originalPriceMnt)}
+              </p>
+            )}
+          </div>
 
-          <p className="mt-5 text-sm leading-relaxed text-[#cfc6ba]">
+          <p className="mt-4 text-sm leading-relaxed text-[#5c544b]">
             {selectedProduct.description}
           </p>
 
@@ -89,9 +99,9 @@ export function ProductModal() {
             {selectedProduct.highlights.map((h) => (
               <li
                 key={h}
-                className="flex items-center gap-2 text-xs text-[#a3998d]"
+                className="flex items-center gap-2 text-xs text-[#5c544b]"
               >
-                <Check className="h-3.5 w-3.5 text-[#c8a97e]" />
+                <Check className="h-3.5 w-3.5 text-[#9c7442]" />
                 <span>{h}</span>
               </li>
             ))}
@@ -103,7 +113,7 @@ export function ProductModal() {
               addToCart(selectedProduct);
               setSelectedProduct(null);
             }}
-            className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#c8a97e] px-6 py-3.5 text-sm font-semibold text-[#0c0b0a] transition-colors hover:bg-[#e2c8a0]"
+            className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1a1715] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#9c7442]"
           >
             <Plus className="h-4 w-4" />
             <span>Сагсанд нэмэх — {formatMNT(selectedProduct.priceMnt)}</span>

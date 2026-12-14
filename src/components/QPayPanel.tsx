@@ -43,24 +43,24 @@ export function QPayPanel({ invoice, onConfirmPayment }: QPayPanelProps) {
   const cells = buildQrCells(invoice.qrPayload);
 
   return (
-    <div className="space-y-4 rounded-2xl border gold-hairline bg-[#1c1916] p-5">
+    <div className="space-y-4 rounded-2xl border gold-hairline bg-white p-5 shadow-sm">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <QrCode className="h-4 w-4 text-[#c8a97e]" />
-          <h3 className="text-sm font-semibold text-[#f6f1ea]">QPay төлбөр</h3>
+          <QrCode className="h-4 w-4 text-[#9c7442]" />
+          <h3 className="text-sm font-semibold text-[#1a1715]">QPay төлбөр</h3>
         </div>
         <span
           className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
             invoice.mode === 'live'
-              ? 'bg-emerald-500/15 text-emerald-300'
-              : 'bg-[#c8a97e]/15 text-[#e2c8a0]'
+              ? 'bg-emerald-50 text-emerald-700'
+              : 'bg-[#f3eadc] text-[#7d5b31]'
           }`}
         >
           {invoice.mode === 'live' ? 'Live erxes QPay' : 'Sandbox Preview'}
         </span>
       </div>
 
-      <div className="flex flex-col items-center rounded-2xl bg-[#f6f1ea] p-4 text-[#0c0b0a]">
+      <div className="flex flex-col items-center rounded-2xl border gold-hairline bg-[#f8f5f0] p-4 text-[#1a1715]">
         <svg
           viewBox="0 0 15 15"
           className="h-40 w-40"
@@ -71,23 +71,23 @@ export function QPayPanel({ invoice, onConfirmPayment }: QPayPanelProps) {
             if (!filled) return null;
             const x = idx % 15;
             const y = Math.floor(idx / 15);
-            return <rect key={idx} x={x} y={y} width={1} height={1} fill="#0c0b0a" />;
+            return <rect key={idx} x={x} y={y} width={1} height={1} fill="#1a1715" />;
           })}
         </svg>
-        <p className="mt-2 font-mono text-[11px] font-semibold text-[#3d3730]">
+        <p className="mt-2 font-mono text-[11px] font-semibold text-[#5c544b]">
           {invoice.invoiceId}
         </p>
-        <p className="text-lg font-bold text-[#0c0b0a]">
+        <p className="text-lg font-bold text-[#1a1715]">
           {formatMNT(invoice.amountMnt)}
         </p>
-        <p className="text-[11px] text-[#6d645b]">
+        <p className="text-[11px] text-[#6b635a]">
           Хүчинтэй хугацаа: {invoice.expiresAt} хүртэл
         </p>
       </div>
 
       <div>
-        <p className="mb-2 flex items-center gap-1.5 text-xs text-[#a3998d]">
-          <Smartphone className="h-3.5 w-3.5 text-[#c8a97e]" />
+        <p className="mb-2 flex items-center gap-1.5 text-xs text-[#6b635a]">
+          <Smartphone className="h-3.5 w-3.5 text-[#9c7442]" />
           <span>Банкны апп сонгох (Deep Link):</span>
         </p>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -95,7 +95,7 @@ export function QPayPanel({ invoice, onConfirmPayment }: QPayPanelProps) {
             <a
               key={bank.id}
               href={`${bank.deepLinkScheme}?qPay_QRcode=${encodeURIComponent(invoice.qrPayload)}`}
-              className="rounded-xl border gold-hairline bg-[#151311] px-2.5 py-2 text-center text-[11px] font-medium text-[#f6f1ea] transition-colors hover:border-[#c8a97e] hover:text-[#e2c8a0]"
+              className="rounded-xl border gold-hairline bg-[#f5f1ea] px-2.5 py-2 text-center text-[11px] font-medium text-[#1a1715] transition-colors hover:border-[#9c7442] hover:bg-white"
             >
               {bank.shortName}
             </a>
@@ -106,7 +106,7 @@ export function QPayPanel({ invoice, onConfirmPayment }: QPayPanelProps) {
       <button
         type="button"
         onClick={onConfirmPayment}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#c8a97e] px-5 py-3 text-xs font-semibold text-[#0c0b0a] transition-colors hover:bg-[#e2c8a0]"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1a1715] px-5 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#9c7442]"
       >
         <CheckCircle2 className="h-4 w-4" />
         <span>Төлбөр шалгах / Баталгаажуулах</span>
